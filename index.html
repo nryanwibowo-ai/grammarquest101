@@ -1,0 +1,1532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f2341">
+<title>GrammarQuest — Belajar Grammar Inggris</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+:root{
+  --bg-deep:#0f0c29;
+  --bg-mid:#1e1b4b;
+  --bg-card:#211d52;
+  --indigo:#4f46e5;
+  --violet:#7c3aed;
+  --blue:#3b82f6;
+  --cyan:#22d3ee;
+  --gold:#fbbf24;
+  --green:#22c55e;
+  --red:#ef4444;
+  --text:#eef0ff;
+  --text-dim:#a5acd6;
+  --border:rgba(255,255,255,0.08);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html,body{
+  background: radial-gradient(circle at 20% 0%, #2a2470 0%, var(--bg-deep) 55%);
+  color:var(--text);
+  font-family:'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  min-height:100vh;
+  overscroll-behavior:none;
+  -webkit-tap-highlight-color: transparent;
+}
+#app{
+  max-width:480px;
+  margin:0 auto;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+.screen{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:18px 16px 90px;
+  animation:fadeIn .35s ease;
+}
+@keyframes fadeIn{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);}}
+.hidden{display:none !important;}
+
+/* ===== Top bar ===== */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px;
+  position:sticky; top:0; z-index:20;
+  background:linear-gradient(180deg, rgba(15,12,41,0.95), rgba(15,12,41,0.85));
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);
+}
+.topbar .brand{
+  display:flex; align-items:center; gap:8px;
+  font-weight:800; font-size:18px; letter-spacing:.3px;
+}
+.brand .logo-dot{
+  width:10px; height:10px; border-radius:50%;
+  background:linear-gradient(135deg, var(--cyan), var(--violet));
+  box-shadow:0 0 10px var(--cyan);
+}
+.xp-pill{
+  display:flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:6px 12px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--gold);
+}
+.back-btn{
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* ===== Home ===== */
+.hero{
+  text-align:center;
+  padding:18px 6px 8px;
+}
+.hero h1{
+  font-size:24px;
+  font-weight:800;
+  background:linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  margin-bottom:6px;
+}
+.hero p{
+  color:var(--text-dim);
+  font-size:14px;
+  line-height:1.5;
+}
+.stats-row{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  margin:18px 0 8px;
+}
+.stat-box{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:12px 8px;
+  text-align:center;
+}
+.stat-box .num{font-size:18px; font-weight:800; color:var(--cyan);}
+.stat-box .lbl{font-size:11px; color:var(--text-dim); margin-top:2px;}
+
+.section-title{
+  font-size:14px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.6px;
+  color:var(--text-dim);
+  margin:22px 4px 10px;
+}
+.topic-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.topic-card{
+  background:linear-gradient(160deg, var(--bg-card), rgba(79,70,229,0.15));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px;
+  cursor:pointer;
+  position:relative;
+  transition:transform .15s ease;
+  min-height:108px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.topic-card:active{transform:scale(0.96);}
+.topic-card .t-num{
+  font-size:11px; font-weight:700; color:var(--cyan);
+  background:rgba(34,211,238,0.12);
+  border-radius:6px;
+  padding:2px 7px;
+  width:fit-content;
+}
+.topic-card .t-name{
+  font-size:14.5px;
+  font-weight:700;
+  line-height:1.25;
+  margin-top:8px;
+}
+.topic-card .t-done{
+  position:absolute;
+  top:10px; right:10px;
+  width:20px; height:20px;
+  border-radius:50%;
+  background:var(--green);
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px;
+  box-shadow:0 0 8px rgba(34,197,94,0.6);
+}
+
+.cta-millionaire{
+  margin-top:24px;
+  background:linear-gradient(135deg, #3b2f0a, #5c4a0f 40%, #1a1530);
+  border:1px solid rgba(251,191,36,0.4);
+  border-radius:18px;
+  padding:18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  cursor:pointer;
+  position:relative;
+  overflow:hidden;
+}
+.cta-millionaire::before{
+  content:"";
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 80% -10%, rgba(251,191,36,0.25), transparent 60%);
+}
+.cta-millionaire .icon{
+  font-size:34px;
+}
+.cta-millionaire .txt h3{
+  font-size:16px; font-weight:800; color:var(--gold);
+}
+.cta-millionaire .txt p{
+  font-size:12.5px; color:var(--text-dim); margin-top:2px;
+}
+
+/* ===== Bottom nav ===== */
+.bottomnav{
+  position:fixed;
+  bottom:0; left:0; right:0;
+  max-width:480px;
+  margin:0 auto;
+  background:rgba(20,17,55,0.97);
+  backdrop-filter:blur(8px);
+  border-top:1px solid var(--border);
+  display:flex;
+  z-index:30;
+}
+.nav-btn{
+  flex:1;
+  display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:10px 0 calc(8px + env(safe-area-inset-bottom));
+  background:none; border:none;
+  color:var(--text-dim);
+  font-size:11px;
+  cursor:pointer;
+}
+.nav-btn .ic{font-size:19px;}
+.nav-btn.active{color:var(--cyan);}
+
+/* ===== Topic detail (learning) ===== */
+.topic-header{
+  margin-bottom:14px;
+}
+.topic-header .rumus{
+  font-size:13px;
+  color:var(--gold);
+  font-weight:700;
+  background:rgba(251,191,36,0.1);
+  border:1px solid rgba(251,191,36,0.25);
+  border-radius:10px;
+  padding:10px 14px;
+  margin-top:10px;
+  line-height:1.5;
+}
+.topic-header h2{
+  font-size:21px;
+  font-weight:800;
+  margin-top:4px;
+}
+.explain-box{
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  margin:14px 0;
+  font-size:14px;
+  line-height:1.65;
+  color:var(--text);
+}
+.explain-box b{color:var(--cyan);}
+.example-card{
+  background:rgba(255,255,255,0.03);
+  border-left:3px solid var(--violet);
+  border-radius:10px;
+  padding:11px 13px;
+  margin-bottom:9px;
+}
+.example-card .en{
+  font-size:14.5px; font-weight:600;
+}
+.example-card .id{
+  font-size:12.5px; color:var(--text-dim); margin-top:3px;
+}
+.cheat-tip{
+  background:linear-gradient(135deg, rgba(34,211,238,0.1), rgba(124,58,237,0.1));
+  border:1px solid rgba(34,211,238,0.25);
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:13px;
+  line-height:1.55;
+  margin:16px 0;
+}
+.cheat-tip .lbl{font-weight:800; color:var(--cyan); display:block; margin-bottom:4px; font-size:12px; text-transform:uppercase; letter-spacing:.4px;}
+
+.btn-primary{
+  background:linear-gradient(135deg, var(--blue), var(--violet));
+  color:#fff;
+  border:none;
+  border-radius:14px;
+  padding:14px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  width:100%;
+  margin-top:8px;
+  box-shadow:0 6px 16px rgba(79,70,229,0.35);
+}
+.btn-secondary{
+  background:rgba(255,255,255,0.06);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:14px;
+  font-size:15px;
+  font-weight:700;
+  cursor:pointer;
+  width:100%;
+  margin-top:10px;
+}
+
+/* ===== Practice quiz (per topic, simple) ===== */
+.q-progress{
+  display:flex; gap:5px; margin-bottom:16px;
+}
+.q-progress .seg{flex:1; height:5px; border-radius:3px; background:rgba(255,255,255,0.1);}
+.q-progress .seg.done{background:var(--cyan);}
+.q-text{
+  font-size:17px;
+  font-weight:700;
+  line-height:1.5;
+  margin-bottom:18px;
+}
+.opt-btn{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:var(--bg-card);
+  border:1.5px solid var(--border);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:10px;
+  font-size:14.5px;
+  color:var(--text);
+  cursor:pointer;
+}
+.opt-btn.correct{border-color:var(--green); background:rgba(34,197,94,0.15);}
+.opt-btn.wrong{border-color:var(--red); background:rgba(239,68,68,0.15);}
+.opt-btn:disabled{cursor:default;}
+.feedback-box{
+  margin-top:6px;
+  padding:12px 14px;
+  border-radius:12px;
+  font-size:13.5px;
+  line-height:1.55;
+}
+.feedback-box.ok{background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); color:#d1fae5;}
+.feedback-box.bad{background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); color:#fee2e2;}
+
+/* ===== Millionaire quiz ===== */
+.mill-screen{
+  background:radial-gradient(ellipse at top, #1a1040 0%, #050310 70%);
+  min-height:100vh;
+}
+.mill-top{
+  display:flex; justify-content:space-between; align-items:center;
+  padding:14px 16px;
+}
+.mill-prize{
+  font-size:13px; color:var(--gold); font-weight:700;
+}
+.mill-question-box{
+  margin:10px 16px 0;
+  background:linear-gradient(135deg, #1c1450, #0e0a2e);
+  border:1.5px solid #4338ca;
+  border-radius:16px;
+  padding:18px 16px;
+  font-size:16px;
+  font-weight:700;
+  line-height:1.5;
+  box-shadow:0 0 30px rgba(67,56,202,0.35), inset 0 0 20px rgba(124,58,237,0.1);
+  text-align:center;
+  min-height:90px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.mill-options{
+  padding:18px 16px 6px;
+  display:grid;
+  gap:11px;
+}
+.mill-opt{
+  background:linear-gradient(135deg, #1c1450, #100b35);
+  border:1.5px solid #4338ca;
+  border-radius:12px;
+  padding:13px 14px;
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--text);
+  display:flex;
+  gap:10px;
+  cursor:pointer;
+  text-align:left;
+}
+.mill-opt .key{
+  color:var(--cyan); font-weight:800;
+}
+.mill-opt.disabled-by-5050{opacity:0; pointer-events:none;}
+.mill-opt.selected{
+  border-color:var(--gold);
+  animation:pulse 1s infinite;
+}
+.mill-opt.correct{
+  border-color:var(--green);
+  background:linear-gradient(135deg, #0f3d23, #0a2616);
+}
+.mill-opt.wrong{
+  border-color:var(--red);
+  background:linear-gradient(135deg, #4a0f12, #2b0608);
+}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0.5);} 50%{box-shadow:0 0 0 8px rgba(251,191,36,0);} }
+
+.lifelines{
+  display:flex; justify-content:center; gap:14px;
+  padding:14px 16px 6px;
+}
+.lifeline-btn{
+  width:52px; height:52px;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #2a2470, #100b2e);
+  border:1.5px solid #6d28d9;
+  color:var(--gold);
+  font-size:18px;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer;
+}
+.lifeline-btn:disabled{opacity:0.25; cursor:default;}
+.ladder-wrap{
+  margin:6px 16px 16px;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:10px 14px;
+  max-height:160px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column-reverse;
+}
+.ladder-row{
+  display:flex; justify-content:space-between;
+  padding:5px 4px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--text-dim);
+  border-radius:6px;
+}
+.ladder-row.current{
+  background:rgba(251,191,36,0.15);
+  color:var(--gold);
+  font-weight:800;
+}
+.ladder-row.safe{color:var(--cyan);}
+.ladder-row .qn{opacity:0.6; margin-right:8px;}
+
+.audience-bars{
+  display:flex; align-items:flex-end; gap:8px;
+  height:80px;
+  margin:10px 16px;
+  padding:8px;
+  background:rgba(255,255,255,0.03);
+  border-radius:10px;
+}
+.audience-bars .bar-col{
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:4px;
+}
+.audience-bars .bar{
+  width:100%;
+  background:linear-gradient(180deg, var(--cyan), var(--blue));
+  border-radius:4px 4px 0 0;
+}
+.audience-bars .pct{font-size:10px; color:var(--text-dim); font-weight:700;}
+
+.result-screen{
+  text-align:center;
+  padding:60px 24px 40px;
+}
+.result-screen .emoji{font-size:56px; margin-bottom:14px;}
+.result-screen h2{font-size:22px; font-weight:800; margin-bottom:8px;}
+.result-screen .amount{
+  font-size:32px; font-weight:900; color:var(--gold);
+  margin:14px 0;
+}
+.result-screen p{color:var(--text-dim); font-size:14px; line-height:1.6;}
+
+/* Toast */
+#toast{
+  position:fixed;
+  bottom:90px; left:50%;
+  transform:translateX(-50%) translateY(20px);
+  background:#16133b;
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:10px 18px;
+  border-radius:12px;
+  font-size:13px;
+  opacity:0;
+  transition:all .25s ease;
+  z-index:100;
+  max-width:90%;
+  text-align:center;
+}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:#3a3580; border-radius:3px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script>
+/* =========================================================
+   GRAMMARQUEST — DATA GRAMMAR (18 topik, dikembangkan dari PDF)
+   ========================================================= */
+const TOPICS = [
+{
+  id:1, name:"To Be (Am, Is, Are)",
+  rumus:"S + am/is/are + (...)\nI → am · He/She/It → is · You/We/They → are",
+  explain:"<b>To be</b> dipakai untuk menyatakan keadaan, identitas, sifat, atau lokasi — tanpa kata kerja aksi. Anggap to be sebagai pengganti kata <b>'adalah'</b> dalam bahasa Indonesia. Pemilihannya tergantung subjek: <b>I → am</b>, <b>He/She/It → is</b>, <b>You/We/They → are</b>. Untuk kalimat negatif tambahkan <b>not</b> setelah to be (isn't, aren't), dan untuk pertanyaan, to be dipindah ke depan kalimat.",
+  examples:[
+    ["I am happy.","Saya senang."],
+    ["She is a teacher.","Dia (perempuan) seorang guru."],
+    ["They are busy.","Mereka sedang sibuk."],
+    ["He is my brother.","Dia kakak/adik saya."],
+    ["We are at the airport.","Kami sedang di bandara."],
+    ["It is cold today.","Hari ini dingin."],
+    ["You are very kind.","Kamu sangat baik."],
+    ["The kids are in the park.","Anak-anak itu ada di taman."],
+    ["I am not ready yet.","Saya belum siap."],
+    ["Is she your manager?","Apakah dia manajermu?"]
+  ],
+  tip:"Saya adalah = <b>I am</b>. To be TIDAK butuh kata kerja lain di belakangnya kalau kalimatnya hanya menjelaskan keadaan/sifat (contoh: I am tired, bukan I am feel tired)."
+},
+{
+  id:2, name:"Simple Present",
+  rumus:"S + V1(+s/es) + (...)\nHe/She/It → tambah s/es",
+  explain:"Dipakai untuk <b>rutinitas, kebiasaan, dan fakta umum</b> yang selalu benar. Karena ini menggambarkan sesuatu yang berulang (bukan sedang terjadi sekarang), kata kerja tetap bentuk dasar (V1), kecuali subjeknya He/She/It yang wajib ditambah <b>-s</b> atau <b>-es</b>.",
+  examples:[
+    ["I work in Jakarta.","Saya bekerja di Jakarta."],
+    ["She works every Monday.","Dia bekerja setiap Senin."],
+    ["The sun rises in the east.","Matahari terbit di timur."],
+    ["He goes to the mosque on Fridays.","Dia pergi ke masjid setiap Jumat."],
+    ["We eat rice every day.","Kami makan nasi setiap hari."],
+    ["Cats like fish.","Kucing suka ikan."],
+    ["My flight departs at 7 AM.","Penerbangan saya berangkat jam 7 pagi."],
+    ["She speaks three languages.","Dia bisa berbicara tiga bahasa."],
+    ["Water boils at 100°C.","Air mendidih pada 100°C."],
+    ["They live in Surabaya.","Mereka tinggal di Surabaya."]
+  ],
+  tip:"Rutinitas = <b>V1</b>. Kata kunci waktu yang sering dipakai: every day, always, usually, often, sometimes, on Mondays."
+},
+{
+  id:3, name:"Simple Past",
+  rumus:"S + V2 + (...)\nV2 = bentuk kedua (regular: +ed / irregular: berubah)",
+  explain:"Dipakai untuk <b>kejadian yang sudah selesai</b> di masa lalu dan tidak berlanjut sampai sekarang. Kata kerja berubah ke bentuk kedua (V2). Untuk kata kerja beraturan (regular verb), tambahkan <b>-ed</b> (work → worked). Untuk kata kerja tak beraturan (irregular verb), bentuknya berubah total dan harus dihafal (go → went, eat → ate).",
+  examples:[
+    ["I worked yesterday.","Saya bekerja kemarin."],
+    ["She went to Bandung last week.","Dia pergi ke Bandung minggu lalu."],
+    ["We watched a movie last night.","Kami menonton film tadi malam."],
+    ["He finished the report this morning.","Dia menyelesaikan laporan tadi pagi."],
+    ["They arrived two hours ago.","Mereka tiba dua jam yang lalu."],
+    ["I bought a new phone last month.","Saya membeli ponsel baru bulan lalu."],
+    ["She studied Arabic in 2020.","Dia belajar bahasa Arab di tahun 2020."],
+    ["The plane landed safely.","Pesawat itu mendarat dengan aman."],
+    ["We didn't go anywhere yesterday.","Kami tidak pergi kemana-mana kemarin."],
+    ["Did you call her last night?","Apakah kamu menelepon dia tadi malam?"]
+  ],
+  tip:"Kemarin = <b>V2</b>. Kata kunci waktu: yesterday, last night/week/month, ... ago, in 2020."
+},
+{
+  id:4, name:"Simple Future",
+  rumus:"S + will + V1 + (...)\natau: S + be going to + V1",
+  explain:"Dipakai untuk menyatakan sesuatu yang akan terjadi di <b>masa depan</b> — bisa berupa rencana, prediksi, atau keputusan spontan. Setelah <b>will</b>, kata kerja selalu kembali ke bentuk dasar (V1), tidak peduli subjeknya apa. Bentuk alternatif <b>be going to</b> biasanya dipakai untuk rencana yang sudah dipikirkan sebelumnya.",
+  examples:[
+    ["I will call you tonight.","Saya akan menelepon kamu malam ini."],
+    ["She will arrive tomorrow.","Dia akan tiba besok."],
+    ["We will finish this project soon.","Kami akan menyelesaikan proyek ini segera."],
+    ["It will rain this afternoon.","Akan turun hujan sore ini."],
+    ["He is going to travel next year.","Dia akan bepergian tahun depan."],
+    ["They will not attend the meeting.","Mereka tidak akan menghadiri rapat."],
+    ["I'm going to start a new job.","Saya akan memulai pekerjaan baru."],
+    ["Will you help me tomorrow?","Apakah kamu akan membantu saya besok?"],
+    ["The flight will depart at midnight.","Penerbangan akan berangkat tengah malam."],
+    ["We will move to a new house soon.","Kami akan pindah ke rumah baru segera."]
+  ],
+  tip:"Besok = <b>Will + V1</b>. Kata kunci waktu: tomorrow, next week/month/year, soon, in the future."
+},
+{
+  id:5, name:"Present Continuous",
+  rumus:"S + am/is/are + V-ing + (...)",
+  explain:"Dipakai untuk aktivitas yang <b>sedang berlangsung saat ini juga</b> (saat berbicara), atau rencana yang sudah pasti dalam waktu dekat. Strukturnya selalu pakai to be (am/is/are) + kata kerja berakhiran <b>-ing</b>.",
+  examples:[
+    ["I am working right now.","Saya sedang bekerja sekarang."],
+    ["She is cooking dinner.","Dia sedang memasak makan malam."],
+    ["They are watching TV.","Mereka sedang menonton TV."],
+    ["We are waiting for the bus.","Kami sedang menunggu bus."],
+    ["He is studying for the exam.","Dia sedang belajar untuk ujian."],
+    ["The kids are playing outside.","Anak-anak sedang bermain di luar."],
+    ["I am meeting my boss at 3 PM today.","Saya akan bertemu bos saya jam 3 sore ini."],
+    ["She is not sleeping yet.","Dia belum tidur."],
+    ["Are you listening to me?","Apakah kamu mendengarkan saya?"],
+    ["It is raining heavily now.","Sedang hujan deras sekarang."]
+  ],
+  tip:"Sedang = <b>Am/Is/Are + V-ing</b>. Kata kunci waktu: now, right now, at the moment, currently."
+},
+{
+  id:6, name:"Can",
+  rumus:"S + can + V1 + (...)\nNegatif: cannot/can't",
+  explain:"<b>Can</b> menyatakan <b>kemampuan</b> (bisa/mampu) atau <b>izin informal</b>. Aturan paling penting: setelah can, kata kerja WAJIB bentuk dasar (V1) — tidak boleh ditambah -s, -ed, atau -ing, berapa pun subjeknya.",
+  examples:[
+    ["I can swim.","Saya bisa berenang."],
+    ["She can speak Arabic.","Dia bisa berbicara bahasa Arab."],
+    ["We can finish this today.","Kami bisa menyelesaikan ini hari ini."],
+    ["Can you help me?","Bisakah kamu membantu saya?"],
+    ["He cannot drive yet.","Dia belum bisa menyetir."],
+    ["They can't come tomorrow.","Mereka tidak bisa datang besok."],
+    ["You can park here.","Kamu boleh parkir di sini."],
+    ["I can't hear you clearly.","Saya tidak bisa mendengar kamu dengan jelas."],
+    ["She can solve this problem easily.","Dia bisa menyelesaikan masalah ini dengan mudah."],
+    ["Can I sit here?","Bolehkah saya duduk di sini?"]
+  ],
+  tip:"Saya bisa = <b>I can</b>. Setelah can selalu V1 — ini sering jadi jebakan soal grammar!"
+},
+{
+  id:7, name:"Must",
+  rumus:"S + must + V1 + (...)\nNegatif: must not (mustn't) = dilarang keras",
+  explain:"<b>Must</b> menyatakan <b>kewajiban yang kuat/wajib</b> atau peraturan keras. Berbeda dengan should, must terasa lebih tegas dan tidak bisa ditawar. Hati-hati: <b>must not</b> berarti 'dilarang', bukan sekadar 'tidak harus'.",
+  examples:[
+    ["You must wear a seatbelt.","Kamu wajib memakai sabuk pengaman."],
+    ["Passengers must show their ID.","Penumpang wajib menunjukkan ID mereka."],
+    ["We must follow the safety rules.","Kami wajib mengikuti aturan keselamatan."],
+    ["You must not smoke here.","Kamu dilarang merokok di sini."],
+    ["Staff must wear uniforms.","Staf wajib memakai seragam."],
+    ["I must finish this report today.","Saya harus menyelesaikan laporan ini hari ini."],
+    ["You must arrive before 8 AM.","Kamu wajib tiba sebelum jam 8 pagi."],
+    ["Visitors must register at the front desk.","Pengunjung wajib mendaftar di meja depan."],
+    ["She must take her medicine daily.","Dia harus minum obatnya setiap hari."],
+    ["All employees must follow AVSEC procedures.","Semua karyawan wajib mengikuti prosedur AVSEC."]
+  ],
+  tip:"Must = wajib/harus (tegas). Must not = dilarang keras, bukan 'boleh tidak'."
+},
+{
+  id:8, name:"Should",
+  rumus:"S + should + V1 + (...)\nNegatif: should not (shouldn't)",
+  explain:"<b>Should</b> dipakai untuk memberi <b>saran atau rekomendasi</b> — lebih lembut dibanding must. Artinya kurang lebih 'sebaiknya' atau 'seharusnya', bukan kewajiban mutlak.",
+  examples:[
+    ["You should study English.","Kamu sebaiknya belajar bahasa Inggris."],
+    ["She should see a doctor.","Dia sebaiknya periksa ke dokter."],
+    ["We should leave now.","Kami sebaiknya pergi sekarang."],
+    ["You shouldn't eat too much sugar.","Kamu sebaiknya tidak makan terlalu banyak gula."],
+    ["He should apologize to her.","Dia sebaiknya minta maaf kepadanya."],
+    ["You should arrive early for the interview.","Kamu sebaiknya datang lebih awal untuk wawancara."],
+    ["They should check the schedule again.","Mereka sebaiknya memeriksa jadwal lagi."],
+    ["I think you should rest today.","Saya pikir kamu sebaiknya istirahat hari ini."],
+    ["Should I bring an umbrella?","Apakah saya perlu membawa payung?"],
+    ["Officers should report any suspicious item.","Petugas sebaiknya melaporkan barang yang mencurigakan."]
+  ],
+  tip:"Should = saran (lebih lembut dari must). 'Kamu sebaiknya...' adalah terjemahan paling pas."
+},
+{
+  id:9, name:"There Is / There Are",
+  rumus:"There is + benda tunggal\nThere are + benda jamak",
+  explain:"Dipakai untuk menyatakan <b>keberadaan sesuatu</b> ('ada ...'). Pemilihannya bergantung jumlah benda: <b>there is</b> untuk satu benda (singular), <b>there are</b> untuk lebih dari satu (plural).",
+  examples:[
+    ["There is a cat on the roof.","Ada seekor kucing di atap."],
+    ["There are two cats in the yard.","Ada dua kucing di halaman."],
+    ["There is a problem with the schedule.","Ada masalah dengan jadwalnya."],
+    ["There are many passengers at the gate.","Ada banyak penumpang di gate."],
+    ["Is there a hospital nearby?","Apakah ada rumah sakit di dekat sini?"],
+    ["There isn't any milk left.","Tidak ada susu yang tersisa."],
+    ["There are no flights today.","Tidak ada penerbangan hari ini."],
+    ["There is something wrong with this machine.","Ada sesuatu yang salah dengan mesin ini."],
+    ["There are three exits in this building.","Ada tiga pintu keluar di gedung ini."],
+    ["There was an accident yesterday.","Ada kecelakaan kemarin (bentuk lampau)."]
+  ],
+  tip:"There is = ada (satu). There are = ada (banyak). Jangan tertukar dengan 'their' atau 'they're'."
+},
+{
+  id:10, name:"This / That / These / Those",
+  rumus:"This (ini, dekat-tunggal) · That (itu, jauh-tunggal)\nThese (ini, dekat-jamak) · Those (itu, jauh-jamak)",
+  explain:"Kata tunjuk ini dipilih berdasarkan dua hal: <b>jarak</b> (dekat atau jauh dari pembicara) dan <b>jumlah</b> (tunggal atau jamak). This/These untuk benda yang dekat, That/Those untuk benda yang jauh.",
+  examples:[
+    ["This book is mine.","Buku ini milik saya."],
+    ["That car is expensive.","Mobil itu mahal."],
+    ["These books are interesting.","Buku-buku ini menarik."],
+    ["Those houses are big.","Rumah-rumah itu besar."],
+    ["This is my passport.","Ini paspor saya."],
+    ["That is the manager's office.","Itu adalah kantor manajer."],
+    ["These shoes are too small.","Sepatu-sepatu ini terlalu kecil."],
+    ["Those bags need to be checked.","Tas-tas itu perlu diperiksa."],
+    ["Can you hand me this pen?","Bisa kasih saya pulpen ini?"],
+    ["Who are those people over there?","Siapa orang-orang itu di sana?"]
+  ],
+  tip:"Dekat-1=This, Dekat-banyak=These, Jauh-1=That, Jauh-banyak=Those."
+},
+{
+  id:11, name:"A / An / The",
+  rumus:"a/an + kata benda tunggal (belum spesifik)\nthe + kata benda yang sudah spesifik/disebut sebelumnya",
+  explain:"<b>A</b> dipakai sebelum kata benda yang diawali bunyi konsonan, <b>an</b> sebelum bunyi vokal (a, e, i, o, u) — keduanya berarti 'sebuah' yang masih umum/belum tentu. <b>The</b> dipakai saat benda itu sudah spesifik, unik, atau sudah disebutkan sebelumnya.",
+  examples:[
+    ["I have a cat.","Saya punya seekor kucing."],
+    ["She ate an apple.","Dia makan sebuah apel."],
+    ["He works at an airport.","Dia bekerja di sebuah bandara."],
+    ["The airport is very busy today.","Bandara itu sangat sibuk hari ini."],
+    ["I saw a movie last night. The movie was great.","Saya menonton sebuah film tadi malam. Filmnya bagus."],
+    ["The sun rises in the east.","Matahari (hanya satu di dunia) terbit di timur."],
+    ["She is an honest person.","Dia orang yang jujur (honest dimulai bunyi vokal)."],
+    ["Please close the door.","Tolong tutup pintu itu (pintu yang sudah jelas mana)."],
+    ["He bought a new car.","Dia membeli sebuah mobil baru."],
+    ["The president gave a speech.","Presiden (jabatan unik) memberikan sebuah pidato."]
+  ],
+  tip:"a cat, an apple, the airport — a/an untuk umum, the untuk yang sudah spesifik."
+},
+{
+  id:12, name:"Prepositions (Kata Depan)",
+  rumus:"in (di dalam/bulan/tahun) · on (di atas/hari/tanggal) · at (di titik/jam)",
+  explain:"Preposisi waktu dan tempat dalam bahasa Inggris punya aturan yang spesifik dan sering tidak sama dengan bahasa Indonesia. <b>In</b> untuk area luas atau periode panjang (negara, bulan, tahun). <b>On</b> untuk permukaan atau hari/tanggal tertentu. <b>At</b> untuk titik spesifik (alamat, jam, tempat kecil).",
+  examples:[
+    ["I live in Indonesia.","Saya tinggal di Indonesia."],
+    ["The meeting is on Monday.","Rapatnya hari Senin."],
+    ["We will meet at 7 PM.","Kami akan bertemu jam 7 malam."],
+    ["She was born in 1995.","Dia lahir di tahun 1995."],
+    ["The keys are on the table.","Kuncinya ada di atas meja."],
+    ["He works at the airport.","Dia bekerja di bandara."],
+    ["I will see you at the gate.","Saya akan menemuimu di gate."],
+    ["The flight is in January.","Penerbangannya bulan Januari."],
+    ["She lives on Jalan Sudirman.","Dia tinggal di Jalan Sudirman."],
+    ["We arrived at midnight.","Kami tiba tengah malam."]
+  ],
+  tip:"In Indonesia (negara), On Monday (hari), At 7 PM (jam) — hafalkan pola ini sebagai patokan dasar."
+},
+{
+  id:13, name:"Do / Does",
+  rumus:"Do + I/You/We/They + V1...?\nDoes + He/She/It + V1...?",
+  explain:"<b>Do</b> dan <b>does</b> dipakai untuk membuat <b>kalimat tanya dan negatif</b> dalam Simple Present. Pemilihannya sama seperti aturan -s/-es: <b>does</b> untuk He/She/It, <b>do</b> untuk subjek lainnya. Setelah do/does, kata kerja selalu kembali ke V1 (tanpa -s).",
+  examples:[
+    ["Do you work here?","Apakah kamu bekerja di sini?"],
+    ["Does she work here?","Apakah dia bekerja di sini?"],
+    ["Do they speak English?","Apakah mereka berbicara bahasa Inggris?"],
+    ["Does he like coffee?","Apakah dia suka kopi?"],
+    ["I don't understand this.","Saya tidak mengerti ini."],
+    ["She doesn't eat meat.","Dia tidak makan daging."],
+    ["Do we need a visa?","Apakah kami perlu visa?"],
+    ["Does the airport have a prayer room?","Apakah bandara ini punya ruang sholat?"],
+    ["They don't live here anymore.","Mereka tidak tinggal di sini lagi."],
+    ["Does it rain often here?","Apakah sering hujan di sini?"]
+  ],
+  tip:"Pertanyaan sekarang = <b>Do/Does</b>. Ingat: setelah does, kata kerja TIDAK pakai -s lagi (does she work, bukan does she works)."
+},
+{
+  id:14, name:"Did",
+  rumus:"Did + S + V1...?\nNegatif: S + did not (didn't) + V1",
+  explain:"<b>Did</b> adalah bentuk lampau dari do/does, dipakai untuk pertanyaan dan kalimat negatif dalam Simple Past — berlaku untuk SEMUA subjek (I/you/he/she/it/we/they). Setelah did, kata kerja kembali ke V1, bukan V2.",
+  examples:[
+    ["Did you go yesterday?","Apakah kamu pergi kemarin?"],
+    ["Did she call you last night?","Apakah dia menelepon kamu tadi malam?"],
+    ["Did they arrive on time?","Apakah mereka tiba tepat waktu?"],
+    ["I didn't see him at the office.","Saya tidak melihat dia di kantor."],
+    ["She didn't finish her homework.","Dia tidak menyelesaikan tugasnya."],
+    ["Did he pass the exam?","Apakah dia lulus ujian?"],
+    ["We didn't have enough time.","Kami tidak punya cukup waktu."],
+    ["Did you check the passenger's bag?","Apakah kamu memeriksa tas penumpang itu?"],
+    ["Did the flight depart on schedule?","Apakah pesawat itu berangkat sesuai jadwal?"],
+    ["They didn't report the incident.","Mereka tidak melaporkan insiden itu."]
+  ],
+  tip:"Pertanyaan masa lalu = <b>Did</b>. Setelah did, kata kerja balik ke V1 (Did you go, bukan Did you went)."
+},
+{
+  id:15, name:"Have / Has",
+  rumus:"I/You/We/They + have\nHe/She/It + has",
+  explain:"<b>Have</b> dan <b>has</b> berarti 'punya/memiliki', juga dipakai sebagai kata kerja bantu untuk Present Perfect. Untuk arti 'memiliki', aturannya sama seperti to be/V1+s: <b>has</b> khusus He/She/It, <b>have</b> untuk subjek lain.",
+  examples:[
+    ["I have a car.","Saya punya mobil."],
+    ["She has a laptop.","Dia punya laptop."],
+    ["We have a meeting today.","Kami ada rapat hari ini."],
+    ["He has two children.","Dia punya dua anak."],
+    ["They have a new office.","Mereka punya kantor baru."],
+    ["I have finished my work.","Saya sudah menyelesaikan pekerjaan saya. (Present Perfect)"],
+    ["She has already left.","Dia sudah pergi. (Present Perfect)"],
+    ["Do you have a pen?","Apakah kamu punya pulpen?"],
+    ["He doesn't have much time.","Dia tidak punya banyak waktu."],
+    ["We have never been to Bali.","Kami belum pernah ke Bali."]
+  ],
+  tip:"Saya punya = <b>I have</b>. He/She/It selalu pakai 'has', bukan 'have'."
+},
+{
+  id:16, name:"Comparative (Perbandingan)",
+  rumus:"adj+er+than (kata pendek) · more+adj+than (kata panjang)",
+  explain:"Dipakai untuk membandingkan <b>dua hal</b>. Untuk kata sifat pendek (1 suku kata atau 2 suku kata tertentu), tambahkan <b>-er</b> di akhir lalu <b>than</b>. Untuk kata sifat panjang (3+ suku kata), gunakan <b>more + adjective + than</b>.",
+  examples:[
+    ["She is taller than me.","Dia lebih tinggi dari saya."],
+    ["This phone is more expensive than that one.","Ponsel ini lebih mahal dari yang itu."],
+    ["Jakarta is bigger than Bandung.","Jakarta lebih besar dari Bandung."],
+    ["This task is easier than I expected.","Tugas ini lebih mudah dari yang saya kira."],
+    ["He is more careful than his colleague.","Dia lebih hati-hati dari rekan kerjanya."],
+    ["Today is colder than yesterday.","Hari ini lebih dingin dari kemarin."],
+    ["My new job is more interesting than the old one.","Pekerjaan baru saya lebih menarik dari yang lama."],
+    ["She runs faster than him.","Dia berlari lebih cepat darinya."],
+    ["This route is shorter than that one.","Rute ini lebih pendek dari yang itu."],
+    ["English is more difficult than I thought.","Bahasa Inggris lebih sulit dari yang saya kira."]
+  ],
+  tip:"taller than, more expensive than — kata sifat pendek +er, kata sifat panjang pakai 'more'."
+},
+{
+  id:17, name:"Superlative (Paling)",
+  rumus:"the + adj+est (kata pendek) · the most + adj (kata panjang)",
+  explain:"Dipakai untuk menyatakan sesuatu yang <b>paling/ter-</b> dibanding semua yang lain dalam kelompoknya (3 atau lebih). Pola pembentukannya sama seperti comparative: kata pendek + <b>-est</b>, kata panjang pakai <b>the most</b>.",
+  examples:[
+    ["She is the tallest student in the class.","Dia siswa tertinggi di kelas."],
+    ["This is the most beautiful place I've seen.","Ini tempat paling indah yang pernah saya lihat."],
+    ["He is the fastest runner in the team.","Dia pelari tercepat di tim."],
+    ["That was the most difficult exam ever.","Itu ujian paling sulit yang pernah ada."],
+    ["This is the cheapest option available.","Ini pilihan paling murah yang tersedia."],
+    ["She is the most experienced officer here.","Dia petugas paling berpengalaman di sini."],
+    ["Today is the hottest day this year.","Hari ini hari paling panas tahun ini."],
+    ["He is the smartest person I know.","Dia orang paling pintar yang saya kenal."],
+    ["This is the busiest airport in the country.","Ini bandara tersibuk di negara ini."],
+    ["That was the most important meeting of the year.","Itu rapat paling penting tahun ini."]
+  ],
+  tip:"The tallest, the most beautiful — selalu pakai 'the' di depan bentuk superlative."
+},
+{
+  id:18, name:"Negative Sentences",
+  rumus:"S + do/does/did/am/is/are/will + not + V1 + (...)",
+  explain:"Kalimat negatif dibentuk dengan menambahkan <b>not</b> setelah kata kerja bantu (auxiliary verb) yang sesuai dengan tense-nya: do/does (present), did (past), am/is/are (to be), will (future). Setelah not, kata kerja utama selalu kembali ke V1.",
+  examples:[
+    ["I do not like coffee.","Saya tidak suka kopi."],
+    ["I did not go yesterday.","Saya tidak pergi kemarin."],
+    ["She is not at home.","Dia tidak ada di rumah."],
+    ["They will not come tomorrow.","Mereka tidak akan datang besok."],
+    ["He doesn't eat meat.","Dia tidak makan daging."],
+    ["We aren't ready yet.","Kami belum siap."],
+    ["She can't speak French.","Dia tidak bisa berbicara bahasa Prancis."],
+    ["I haven't finished my work.","Saya belum menyelesaikan pekerjaan saya."],
+    ["You must not enter this area.","Kamu dilarang masuk area ini."],
+    ["The flight didn't depart on time.","Penerbangan itu tidak berangkat tepat waktu."]
+  ],
+  tip:"I do not like coffee / I did not go — pilih kata bantu sesuai tense, lalu tambahkan 'not'."
+}
+];
+
+/* =========================================================
+   SOAL LATIHAN PER TOPIK (untuk mode belajar biasa, 5 soal/topik)
+   ========================================================= */
+const PRACTICE_QUESTIONS = {
+1:[
+ {q:"She ___ a doctor.",opts:["am","is","are","be"],a:1,exp:"Subjek 'She' (dia perempuan, tunggal) berpasangan dengan 'is'."},
+ {q:"They ___ very busy today.",opts:["am","is","are","was"],a:2,exp:"Subjek 'They' (jamak) berpasangan dengan 'are'."},
+ {q:"___ you ready for the test?",opts:["Am","Is","Are","Be"],a:2,exp:"Subjek 'You' berpasangan dengan 'are', termasuk dalam pertanyaan."},
+ {q:"I ___ not feeling well today.",opts:["am","is","are","do"],a:0,exp:"Subjek 'I' selalu berpasangan dengan 'am', termasuk bentuk negatif."},
+ {q:"The airport ___ very crowded this morning.",opts:["am","is","are","were"],a:1,exp:"'The airport' adalah subjek tunggal (it), jadi pakai 'is'."}
+],
+2:[
+ {q:"He ___ to the office every day.",opts:["go","goes","going","went"],a:1,exp:"Subjek 'He' dalam Simple Present wajib tambah -es: goes."},
+ {q:"Water ___ at 100 degrees Celsius.",opts:["boil","boils","boiling","boiled"],a:1,exp:"Fakta umum pakai Simple Present; subjek tunggal (it) → boils."},
+ {q:"I ___ coffee every morning.",opts:["drinks","drink","drank","drinking"],a:1,exp:"Subjek 'I' tidak perlu tambahan -s, cukup V1: drink."},
+ {q:"She ___ three languages fluently.",opts:["speak","speaks","spoke","speaking"],a:1,exp:"Subjek 'She' wajib tambah -s: speaks."},
+ {q:"My flight ___ at 7 AM every Monday.",opts:["depart","departs","departed","departing"],a:1,exp:"Rutinitas, subjek tunggal 'flight' (it) → departs."}
+],
+3:[
+ {q:"I ___ to Bandung last week.",opts:["go","goes","went","going"],a:2,exp:"Last week menandakan masa lalu, 'go' menjadi V2: went."},
+ {q:"She ___ her homework yesterday.",opts:["finish","finishes","finished","finishing"],a:2,exp:"Kata kerja beraturan + ed untuk Simple Past: finished."},
+ {q:"They ___ at the airport two hours ago.",opts:["arrive","arrives","arrived","arriving"],a:2,exp:"'Two hours ago' menunjukkan lampau: arrived."},
+ {q:"We ___ a movie last night.",opts:["watch","watches","watched","watching"],a:2,exp:"Last night = masa lalu, watch → watched."},
+ {q:"___ you call her last night?",opts:["Do","Does","Did","Will"],a:2,exp:"Pertanyaan masa lalu memakai 'Did', diikuti V1: Did you call."}
+],
+4:[
+ {q:"I ___ call you tonight.",opts:["am","will","was","do"],a:1,exp:"'Tonight' adalah waktu masa depan, gunakan 'will'."},
+ {q:"She ___ arrive tomorrow.",opts:["will","is","was","does"],a:0,exp:"'Tomorrow' menandakan masa depan: will arrive."},
+ {q:"It ___ rain this afternoon.",opts:["will","is","was","did"],a:0,exp:"Prediksi masa depan pakai 'will'."},
+ {q:"They ___ not attend the meeting next week.",opts:["will","are","was","do"],a:0,exp:"Negatif masa depan: will not (won't) attend."},
+ {q:"We ___ going to start a new project soon.",opts:["am","is","are","be"],a:2,exp:"Subjek 'We' + be going to → are going to."}
+],
+5:[
+ {q:"I ___ working on a report right now.",opts:["am","is","are","was"],a:0,exp:"Subjek 'I' + sedang berlangsung sekarang → am working."},
+ {q:"She ___ cooking dinner at the moment.",opts:["am","is","are","was"],a:1,exp:"Subjek 'She' + 'at the moment' → is cooking."},
+ {q:"They ___ watching TV right now.",opts:["am","is","are","were"],a:2,exp:"Subjek 'They' + sedang berlangsung → are watching."},
+ {q:"___ you listening to me?",opts:["Am","Is","Are","Do"],a:2,exp:"Subjek 'You' dalam pertanyaan continuous → Are you listening."},
+ {q:"He ___ studying for his exam now.",opts:["am","is","are","do"],a:1,exp:"Subjek 'He' → is studying."}
+],
+6:[
+ {q:"She ___ speak three languages.",opts:["can","cans","canning","could speak"],a:0,exp:"Setelah subjek langsung 'can' tanpa tambahan apapun, lalu V1."},
+ {q:"I can ___ this problem easily.",opts:["solve","solves","solved","solving"],a:0,exp:"Setelah 'can' kata kerja WAJIB bentuk dasar (V1): solve."},
+ {q:"He cannot ___ yet.",opts:["drives","drive","driving","drove"],a:1,exp:"Cannot + V1: drive (bukan drives)."},
+ {q:"___ you help me with this bag?",opts:["Can","Cans","Could speak","Will speak"],a:0,exp:"Pertanyaan kemampuan/izin informal: Can you help."},
+ {q:"They ___ come tomorrow because of the schedule.",opts:["can't","cant","not can","don't can"],a:0,exp:"Bentuk negatif yang benar adalah 'can't' atau 'cannot'."}
+],
+7:[
+ {q:"Passengers ___ show their ID at the gate.",opts:["must","musts","musting","is must"],a:0,exp:"'Must' tidak berubah bentuk apapun subjeknya, langsung diikuti V1."},
+ {q:"You ___ not smoke in this area.",opts:["must","should","can","do"],a:0,exp:"'Must not' menyatakan larangan keras (dilarang)."},
+ {q:"All staff ___ wear their uniform.",opts:["must","musts","musted","musting"],a:0,exp:"Must selalu sama bentuknya untuk semua subjek: must wear."},
+ {q:"Visitors ___ register at the front desk.",opts:["must","musts","musted","must to"],a:0,exp:"Setelah must, langsung V1 tanpa 'to': must register."},
+ {q:"You must ___ a seatbelt while driving.",opts:["wear","wears","wearing","wore"],a:0,exp:"Setelah must, kata kerja selalu V1: wear."}
+],
+8:[
+ {q:"You ___ see a doctor about that cough.",opts:["should","shoulds","musting","is should"],a:0,exp:"Should + V1, tidak berubah bentuk: should see."},
+ {q:"She ___ apologize to her colleague.",opts:["should","shoulds","shoulded","is should"],a:0,exp:"Should tetap sama untuk semua subjek: should apologize."},
+ {q:"We ___ leave now to avoid traffic.",opts:["should","shoulds","is should","musting"],a:0,exp:"Saran/rekomendasi: should leave."},
+ {q:"You ___ eat too much sugar.",opts:["shouldn't","not should","don't should","should don't"],a:0,exp:"Bentuk negatif yang benar: shouldn't (should not)."},
+ {q:"___ I bring an umbrella today?",opts:["Should","Shoulds","Musting","Am should"],a:0,exp:"Pertanyaan saran: Should I bring."}
+],
+9:[
+ {q:"___ a cat on the roof.",opts:["There is","There are","There be","There has"],a:0,exp:"Benda tunggal (a cat) → There is."},
+ {q:"___ two cats in the yard.",opts:["There is","There are","There be","There has"],a:1,exp:"Benda jamak (two cats) → There are."},
+ {q:"___ a problem with this schedule.",opts:["There is","There are","There be","There has"],a:0,exp:"Benda tunggal (a problem) → There is."},
+ {q:"___ many passengers at the gate.",opts:["There is","There are","There be","There has"],a:1,exp:"Benda jamak (many passengers) → There are."},
+ {q:"___ any milk left in the fridge?",opts:["Is there","Are there","Has there","Does there"],a:0,exp:"'Milk' bersifat tak terhitung/tunggal dalam konteks ini → Is there."}
+],
+10:[
+ {q:"___ book on the table (right next to me) is mine.",opts:["This","That","These","Those"],a:0,exp:"Benda tunggal dan dekat → This."},
+ {q:"___ houses over there are big.",opts:["This","That","These","Those"],a:3,exp:"Benda jamak dan jauh → Those."},
+ {q:"___ shoes I'm wearing are new.",opts:["This","That","These","Those"],a:2,exp:"Benda jamak dan dekat (yang dipakai) → These."},
+ {q:"___ car parked far away is expensive.",opts:["This","That","These","Those"],a:1,exp:"Benda tunggal dan jauh → That."},
+ {q:"Can you hand me ___ pen here?",opts:["this","that","these","those"],a:0,exp:"Benda tunggal dan dekat → this."}
+],
+11:[
+ {q:"I have ___ apple in my bag.",opts:["a","an","the","-"],a:1,exp:"'Apple' diawali bunyi vokal, jadi pakai 'an'."},
+ {q:"She works at ___ airport.",opts:["a","an","the","-"],a:1,exp:"'Airport' diawali bunyi vokal (a-ir-port), jadi 'an airport'."},
+ {q:"___ sun rises in the east.",opts:["A","An","The","-"],a:2,exp:"Matahari itu unik (hanya satu), jadi pakai 'the'."},
+ {q:"He bought ___ new car yesterday.",opts:["a","an","the","-"],a:0,exp:"'New' diawali bunyi konsonan, jadi 'a new car'."},
+ {q:"I watched a movie. ___ movie was amazing.",opts:["A","An","The","-"],a:2,exp:"Sudah disebut sebelumnya (spesifik) → the movie."}
+],
+12:[
+ {q:"I live ___ Indonesia.",opts:["in","on","at","-"],a:0,exp:"Negara/area luas pakai 'in': in Indonesia."},
+ {q:"The meeting is ___ Monday.",opts:["in","on","at","-"],a:1,exp:"Hari tertentu pakai 'on': on Monday."},
+ {q:"We will meet ___ 7 PM.",opts:["in","on","at","-"],a:2,exp:"Jam spesifik pakai 'at': at 7 PM."},
+ {q:"The keys are ___ the table.",opts:["in","on","at","-"],a:1,exp:"Permukaan/di atas benda pakai 'on': on the table."},
+ {q:"She was born ___ 1995.",opts:["in","on","at","-"],a:0,exp:"Tahun pakai 'in': in 1995."}
+],
+13:[
+ {q:"___ you work here?",opts:["Do","Does","Did","Is"],a:0,exp:"Subjek 'you' dalam pertanyaan Simple Present → Do you work."},
+ {q:"___ she like coffee?",opts:["Do","Does","Did","Is"],a:1,exp:"Subjek 'she' dalam pertanyaan Simple Present → Does she like."},
+ {q:"I ___ understand this rule.",opts:["don't","doesn't","didn't","isn't"],a:0,exp:"Subjek 'I' bentuk negatif Simple Present → don't understand."},
+ {q:"He ___ eat meat at all.",opts:["don't","doesn't","didn't","isn't"],a:1,exp:"Subjek 'He' bentuk negatif Simple Present → doesn't eat."},
+ {q:"___ the airport have a prayer room?",opts:["Do","Does","Did","Is"],a:1,exp:"Subjek tunggal 'the airport' (it) → Does the airport have."}
+],
+14:[
+ {q:"___ you go to the meeting yesterday?",opts:["Do","Does","Did","Are"],a:2,exp:"Pertanyaan masa lalu untuk semua subjek → Did."},
+ {q:"She ___ finish her homework on time.",opts:["don't","doesn't","didn't","isn't"],a:2,exp:"Bentuk negatif masa lalu untuk semua subjek → didn't."},
+ {q:"___ he pass the exam last semester?",opts:["Do","Does","Did","Is"],a:2,exp:"Masa lalu → Did he pass."},
+ {q:"We ___ have enough time to finish it.",opts:["don't","doesn't","didn't","isn't"],a:2,exp:"Masa lalu negatif → didn't have."},
+ {q:"___ the flight depart on schedule?",opts:["Do","Does","Did","Is"],a:2,exp:"Masa lalu, semua subjek → Did the flight depart."}
+],
+15:[
+ {q:"She ___ a laptop for work.",opts:["have","has","having","had"],a:1,exp:"Subjek 'She' wajib pakai 'has', bukan 'have'."},
+ {q:"I ___ a meeting at 10 AM.",opts:["have","has","having","had"],a:0,exp:"Subjek 'I' pakai 'have'."},
+ {q:"They ___ a new office downtown.",opts:["have","has","having","had"],a:0,exp:"Subjek 'They' pakai 'have'."},
+ {q:"He ___ already left the building.",opts:["have","has","having","had"],a:1,exp:"Subjek 'He' + Present Perfect → has already left."},
+ {q:"Do you ___ a pen I could borrow?",opts:["have","has","having","had"],a:0,exp:"Setelah 'do', kembali ke bentuk dasar 'have'."}
+],
+16:[
+ {q:"She is ___ than me.",opts:["tall","taller","tallest","more tall"],a:1,exp:"'Tall' kata pendek (1 suku kata) → taller than."},
+ {q:"This phone is ___ than that one.",opts:["expensive","expensiver","more expensive","most expensive"],a:2,exp:"'Expensive' kata panjang → more expensive than."},
+ {q:"Jakarta is ___ than Bandung.",opts:["big","bigger","biggest","more big"],a:1,exp:"'Big' kata pendek (dobel konsonan) → bigger than."},
+ {q:"This task is ___ than I expected.",opts:["easy","easier","easiest","more easy"],a:1,exp:"'Easy' kata pendek (y→i+er) → easier than."},
+ {q:"He is ___ careful than his colleague.",opts:["careful","more careful","careless","carefully"],a:1,exp:"'Careful' kata panjang → more careful than."}
+],
+17:[
+ {q:"She is the ___ student in the class.",opts:["tall","taller","tallest","more tall"],a:2,exp:"Superlative kata pendek → the tallest."},
+ {q:"This is the ___ place I've ever seen.",opts:["beautiful","more beautiful","most beautiful","beautifulest"],a:2,exp:"Superlative kata panjang → the most beautiful."},
+ {q:"He is the ___ runner in the team.",opts:["fast","faster","fastest","more fast"],a:2,exp:"Superlative kata pendek → the fastest."},
+ {q:"That was the ___ exam ever.",opts:["difficult","more difficult","most difficult","difficultest"],a:2,exp:"Superlative kata panjang → the most difficult."},
+ {q:"This is the ___ option available.",opts:["cheap","cheaper","cheapest","more cheap"],a:2,exp:"Superlative kata pendek → the cheapest."}
+],
+18:[
+ {q:"I ___ like coffee at all.",opts:["am not","do not","does not","did"],a:1,exp:"Simple Present negatif subjek 'I' → do not."},
+ {q:"She ___ eat meat.",opts:["don't","doesn't","didn't","isn't"],a:1,exp:"Simple Present negatif subjek 'She' → doesn't."},
+ {q:"They ___ come tomorrow.",opts:["will not","do not","does not","is not"],a:0,exp:"Masa depan negatif → will not."},
+ {q:"We ___ ready yet.",opts:["don't","aren't","didn't","won't"],a:1,exp:"To be negatif untuk 'We' → aren't."},
+ {q:"The flight ___ depart on time.",opts:["don't","doesn't","didn't","isn't"],a:2,exp:"Simple Past negatif untuk subjek tunggal → didn't."}
+]
+};
+
+/* =========================================================
+   BANK SOAL MILLIONAIRE (15 level, makin sulit ke atas)
+   ========================================================= */
+const MILLIONAIRE_BANK = [
+ // Level 1-5: dasar (to be, present, past, future, continuous)
+ {q:"She ___ a teacher.",opts:["am","is","are","be"],a:1,diff:1},
+ {q:"I ___ happy today.",opts:["is","are","am","be"],a:2,diff:1},
+ {q:"They ___ at the airport now.",opts:["is","am","are","be"],a:2,diff:1},
+ {q:"He ___ to work every day.",opts:["go","goes","going","went"],a:1,diff:1},
+ {q:"Water ___ at 100 degrees Celsius.",opts:["boil","boils","boiled","boiling"],a:1,diff:1},
+ {q:"I ___ to Bandung last week.",opts:["go","goes","went","going"],a:2,diff:2},
+ {q:"She ___ her homework yesterday.",opts:["finish","finishes","finished","finishing"],a:2,diff:2},
+ {q:"We ___ call you tonight.",opts:["am","will","was","do"],a:1,diff:2},
+ {q:"It ___ rain this afternoon, according to the forecast.",opts:["will","is","was","did"],a:0,diff:2},
+ {q:"He ___ studying for his exam right now.",opts:["am","is","are","do"],a:1,diff:2},
+ // Level 6-10: modal & artikel & preposisi
+ {q:"She ___ speak three languages fluently.",opts:["can","cans","canning","could speak"],a:0,diff:3},
+ {q:"All passengers ___ show their ID at the gate.",opts:["must","musts","musting","is must"],a:0,diff:3},
+ {q:"You ___ see a doctor about that cough.",opts:["should","shoulds","shoulded","is should"],a:0,diff:3},
+ {q:"___ a problem with this schedule.",opts:["There is","There are","There be","There has"],a:0,diff:3},
+ {q:"She works at ___ airport, which opens early.",opts:["a","an","the","-"],a:1,diff:3},
+ {q:"The meeting is scheduled ___ Monday morning.",opts:["in","on","at","-"],a:1,diff:4},
+ {q:"___ she like coffee in the morning?",opts:["Do","Does","Did","Is"],a:1,diff:4},
+ {q:"___ you go to the meeting yesterday afternoon?",opts:["Do","Does","Did","Are"],a:2,diff:4},
+ {q:"He ___ already left the building when I arrived.",opts:["have","has","having","had"],a:1,diff:4},
+ {q:"This phone is ___ than that one, even though it's older.",opts:["expensive","expensiver","more expensive","most expensive"],a:2,diff:4},
+ // Level 11-15: lebih kompleks (superlative, negative, campuran konteks AVSEC/sehari-hari)
+ {q:"This is the ___ place I've ever visited in my entire life.",opts:["beautiful","more beautiful","most beautiful","beautifulest"],a:2,diff:5},
+ {q:"Security officers ___ not leave their post without permission.",opts:["must","should","can","do"],a:0,diff:5},
+ {q:"The flight ___ depart on time despite the heavy rain.",opts:["don't","doesn't","didn't","isn't"],a:2,diff:5},
+ {q:"Had the passenger not arrived late, he ___ have missed the flight.",opts:["wouldn't","won't","doesn't","didn't"],a:0,diff:5},
+ {q:"By the time we reached the gate, the plane ___ already left.",opts:["has","have","had","was"],a:2,diff:5}
+];
+
+const PRIZE_LADDER = [
+ "Rp1.000","Rp2.000","Rp5.000","Rp10.000","Rp20.000",
+ "Rp50.000","Rp100.000","Rp200.000","Rp500.000","Rp1.000.000",
+ "Rp2.500.000","Rp5.000.000","Rp10.000.000","Rp25.000.000","Rp1 MILIAR"
+];
+const SAFE_LEVELS = [4,9]; // index (0-based) untuk level 5 dan 10 sbg "checkpoint aman"
+
+/* =========================================================
+   STATE & STORAGE
+   ========================================================= */
+let state = {
+  screen:'home',
+  xp:0,
+  completedTopics:[],
+  currentTopic:null,
+  practiceIdx:0,
+  practiceScore:0,
+  practiceAnswered:false,
+  mill:{
+    questions:[],
+    idx:0,
+    moneyIdx:-1,
+    used5050:false,
+    usedAudience:false,
+    usedPhone:false,
+    hiddenOpts:[],
+    locked:false,
+    selected:-1
+  }
+};
+
+function loadState(){
+  try{
+    const saved = JSON.parse(localStorage.getItem('grammarquest_state')||'{}');
+    state.xp = saved.xp || 0;
+    state.completedTopics = saved.completedTopics || [];
+  }catch(e){}
+}
+function saveState(){
+  localStorage.setItem('grammarquest_state', JSON.stringify({xp:state.xp, completedTopics:state.completedTopics}));
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* =========================================================
+   RENDER: ROUTER
+   ========================================================= */
+function render(){
+  const app = document.getElementById('app');
+  if(state.screen==='home') app.innerHTML = renderHome();
+  else if(state.screen==='topic') app.innerHTML = renderTopicDetail();
+  else if(state.screen==='practice') app.innerHTML = renderPractice();
+  else if(state.screen==='millintro') app.innerHTML = renderMillIntro();
+  else if(state.screen==='mill') app.innerHTML = renderMillionaire();
+  else if(state.screen==='millresult') app.innerHTML = renderMillResult();
+  attachHandlers();
+}
+
+function renderHome(){
+  const doneCount = state.completedTopics.length;
+  return `
+  <div class="topbar">
+    <div class="brand"><span class="logo-dot"></span>GrammarQuest</div>
+    <div class="xp-pill">⚡ ${state.xp} XP</div>
+  </div>
+  <div class="screen">
+    <div class="hero">
+      <h1>Belajar Grammar, Naik Level</h1>
+      <p>18 topik grammar inti dengan penjelasan lengkap + contoh kalimat sehari-hari. Selesaikan semua topik lalu uji dirimu di Quiz Millionaire!</p>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="num">${doneCount}/18</div><div class="lbl">Topik selesai</div></div>
+      <div class="stat-box"><div class="num">${state.xp}</div><div class="lbl">Total XP</div></div>
+      <div class="stat-box"><div class="num">${Math.round(doneCount/18*100)}%</div><div class="lbl">Progress</div></div>
+    </div>
+
+    <div class="cta-millionaire" data-action="goMillIntro">
+      <div class="icon">💰</div>
+      <div class="txt">
+        <h3>Who Wants to Be a Grammar Millionaire?</h3>
+        <p>15 soal, lifeline 50:50, Ask Audience & Phone a Friend. Jawab benar semua → Rp1 MILIAR!</p>
+      </div>
+    </div>
+
+    <div class="section-title">18 Topik Grammar</div>
+    <div class="topic-grid">
+      ${TOPICS.map(t=>`
+        <div class="topic-card" data-action="openTopic" data-id="${t.id}">
+          ${state.completedTopics.includes(t.id) ? '<div class="t-done">✓</div>' : ''}
+          <div class="t-num">Topik ${t.id}</div>
+          <div class="t-name">${t.name}</div>
+        </div>
+      `).join('')}
+    </div>
+  </div>
+  ${renderBottomNav('home')}
+  `;
+}
+
+function renderBottomNav(active){
+  return `
+  <div class="bottomnav">
+    <button class="nav-btn ${active==='home'?'active':''}" data-action="goHome"><span class="ic">🏠</span>Home</button>
+    <button class="nav-btn ${active==='mill'?'active':''}" data-action="goMillIntro"><span class="ic">💰</span>Millionaire</button>
+  </div>`;
+}
+
+function renderTopicDetail(){
+  const t = TOPICS.find(x=>x.id===state.currentTopic);
+  return `
+  <div class="topbar">
+    <button class="back-btn" data-action="goHome">← Kembali</button>
+    <div class="xp-pill">⚡ ${state.xp} XP</div>
+  </div>
+  <div class="screen">
+    <div class="topic-header">
+      <div class="t-num" style="background:rgba(124,58,237,0.15); color:#a78bfa; display:inline-block; padding:3px 9px; border-radius:6px; font-size:11px; font-weight:700;">TOPIK ${t.id} / 18</div>
+      <h2>${t.name}</h2>
+      <div class="rumus">📐 Rumus:\n${t.rumus}</div>
+    </div>
+
+    <div class="explain-box">${t.explain}</div>
+
+    <div class="section-title" style="margin-top:18px;">Contoh Kalimat (${t.examples.length})</div>
+    ${t.examples.map(ex=>`
+      <div class="example-card">
+        <div class="en">${ex[0]}</div>
+        <div class="id">${ex[1]}</div>
+      </div>
+    `).join('')}
+
+    <div class="cheat-tip"><span class="lbl">💡 Cheat Sheet</span>${t.tip}</div>
+
+    <button class="btn-primary" data-action="startPractice" data-id="${t.id}">Mulai Latihan Topik Ini →</button>
+  </div>
+  ${renderBottomNav('')}
+  `;
+}
+
+function renderPractice(){
+  const t = TOPICS.find(x=>x.id===state.currentTopic);
+  const qs = PRACTICE_QUESTIONS[t.id];
+  const q = qs[state.practiceIdx];
+  const total = qs.length;
+
+  let optsHtml = q.opts.map((opt,i)=>{
+    let cls='opt-btn';
+    if(state.practiceAnswered){
+      if(i===q.a) cls+=' correct';
+      else if(i===state.practiceSelected) cls+=' wrong';
+    }
+    return `<button class="${cls}" data-action="answerPractice" data-idx="${i}" ${state.practiceAnswered?'disabled':''}>${opt}</button>`;
+  }).join('');
+
+  let feedback = '';
+  if(state.practiceAnswered){
+    const correct = state.practiceSelected === q.a;
+    feedback = `<div class="feedback-box ${correct?'ok':'bad'}">${correct?'✅ Benar! ':'❌ Kurang tepat. '}${q.exp}</div>
+    <button class="btn-primary" data-action="nextPractice">${state.practiceIdx<total-1?'Soal Berikutnya →':'Lihat Hasil →'}</button>`;
+  }
+
+  return `
+  <div class="topbar">
+    <button class="back-btn" data-action="openTopic" data-id="${t.id}">← Kembali</button>
+    <div class="xp-pill">⚡ ${state.xp} XP</div>
+  </div>
+  <div class="screen">
+    <div class="q-progress">
+      ${qs.map((_,i)=>`<div class="seg ${i<=state.practiceIdx?'done':''}"></div>`).join('')}
+    </div>
+    <div class="q-text">${q.q}</div>
+    ${optsHtml}
+    ${feedback}
+  </div>
+  ${renderBottomNav('')}
+  `;
+}
+
+function renderMillIntro(){
+  return `
+  <div class="topbar">
+    <button class="back-btn" data-action="goHome">← Kembali</button>
+  </div>
+  <div class="screen" style="justify-content:center; text-align:center; padding-top:40px;">
+    <div style="font-size:64px; margin-bottom:10px;">💰</div>
+    <h1 style="font-size:24px; font-weight:800; color:var(--gold); margin-bottom:10px;">Who Wants to Be a<br>Grammar Millionaire?</h1>
+    <p style="color:var(--text-dim); font-size:14px; line-height:1.6; margin-bottom:24px;">
+      15 pertanyaan grammar, makin sulit makin ke atas.<br>
+      Gunakan 3 lifeline dengan bijak:<br><br>
+      <b style="color:#fff;">50:50</b> — hilangkan 2 jawaban salah<br>
+      <b style="color:#fff;">Ask the Audience</b> — lihat statistik jawaban<br>
+      <b style="color:#fff;">Phone a Friend</b> — dapat hint grammar
+    </p>
+    <button class="btn-primary" data-action="startMillionaire">🎮 Mulai Permainan</button>
+    <button class="btn-secondary" data-action="goHome">Kembali ke Home</button>
+  </div>
+  ${renderBottomNav('mill')}
+  `;
+}
+
+function shuffleQuestions(){
+  const sorted = [...MILLIONAIRE_BANK].sort((a,b)=>a.diff-b.diff);
+  // pick one question per difficulty tier proportionally, but since we have exactly 25 mapped to ~5 tiers and need 15,
+  // simplest: take all 25, sort by diff, then sample increasing difficulty -> pick 15 spread across.
+  const byDiff = {1:[],2:[],3:[],4:[],5:[]};
+  sorted.forEach(q=>byDiff[q.diff].push(q));
+  Object.keys(byDiff).forEach(k=>byDiff[k].sort(()=>Math.random()-0.5));
+  let result = [];
+  for(let d=1; d<=5; d++){
+    result = result.concat(byDiff[d].slice(0,3));
+  }
+  return result.slice(0,15);
+}
+
+function startMillionaireGame(){
+  state.mill = {
+    questions: shuffleQuestions(),
+    idx:0,
+    moneyIdx:-1,
+    used5050:false,
+    usedAudience:false,
+    usedPhone:false,
+    hiddenOpts:[],
+    locked:false,
+    selected:-1,
+    audienceData:null,
+    phoneHint:null
+  };
+  state.screen='mill';
+  render();
+}
+
+function renderMillionaire(){
+  const m = state.mill;
+  const q = m.questions[m.idx];
+  const prize = PRIZE_LADDER[m.idx];
+
+  let optsHtml = q.opts.map((opt,i)=>{
+    const letter = ['A','B','C','D'][i];
+    let cls='mill-opt';
+    if(m.hiddenOpts.includes(i)) cls+=' disabled-by-5050';
+    if(m.locked){
+      if(i===q.a) cls+=' correct';
+      else if(i===m.selected && m.selected!==q.a) cls+=' wrong';
+    } else if(m.selected===i){
+      cls+=' selected';
+    }
+    return `<button class="${cls}" data-action="selectMillOpt" data-idx="${i}" ${m.locked||m.hiddenOpts.includes(i)?'disabled':''}>
+      <span class="key">${letter}.</span> <span>${opt}</span>
+    </button>`;
+  }).join('');
+
+  let audienceHtml = '';
+  if(m.audienceData){
+    audienceHtml = `<div class="audience-bars">
+      ${m.audienceData.map((pct,i)=>`
+        <div class="bar-col">
+          <div class="pct">${pct}%</div>
+          <div class="bar" style="height:${Math.max(pct,3)}%;"></div>
+          <div class="pct">${['A','B','C','D'][i]}</div>
+        </div>
+      `).join('')}
+    </div>`;
+  }
+  let phoneHtml = '';
+  if(m.phoneHint){
+    phoneHtml = `<div class="cheat-tip" style="margin:10px 16px;"><span class="lbl">📞 Kata Teman</span>${m.phoneHint}</div>`;
+  }
+
+  let bottomAction = '';
+  if(m.locked){
+    const isCorrect = m.selected===q.a;
+    bottomAction = `<div style="padding:0 16px;">
+      <button class="btn-primary" data-action="millNext">${isCorrect ? (m.idx<14?'Lanjut Soal Berikutnya →':'Lihat Hasil Akhir →') : 'Lihat Hasil →'}</button>
+    </div>`;
+  } else {
+    bottomAction = `<div style="padding:0 16px;">
+      <button class="btn-primary" data-action="lockMillAnswer" ${m.selected<0?'disabled':''} style="${m.selected<0?'opacity:.4;':''}">Kunci Jawaban: Final Answer?</button>
+    </div>`;
+  }
+
+  return `
+  <div class="mill-screen">
+    <div class="mill-top">
+      <button class="back-btn" data-action="confirmExitMill">← Keluar</button>
+      <div class="mill-prize">Soal ${m.idx+1}/15 · ${prize}</div>
+    </div>
+    <div class="mill-question-box">${q.q}</div>
+    <div class="mill-options">${optsHtml}</div>
+    ${audienceHtml}
+    ${phoneHtml}
+    <div class="lifelines">
+      <button class="lifeline-btn" data-action="useLifeline5050" ${m.used5050?'disabled':''} title="50:50">50:50</button>
+      <button class="lifeline-btn" data-action="useLifelineAudience" ${m.usedAudience?'disabled':''} title="Ask Audience">👥</button>
+      <button class="lifeline-btn" data-action="useLifelinePhone" ${m.usedPhone?'disabled':''} title="Phone a Friend">📞</button>
+    </div>
+    ${bottomAction}
+    <div class="ladder-wrap">
+      ${PRIZE_LADDER.map((p,i)=>`
+        <div class="ladder-row ${i===m.idx?'current':''} ${SAFE_LEVELS.includes(i)?'safe':''}">
+          <span><span class="qn">${i+1}.</span>${p}</span>
+          ${SAFE_LEVELS.includes(i)?'<span>🔒</span>':''}
+        </div>
+      `).join('')}
+    </div>
+  </div>
+  `;
+}
+
+function renderMillResult(){
+  const m = state.mill;
+  const won = m.outcome==='win';
+  const quit = m.outcome==='quit';
+  let amount = m.finalPrize;
+  return `
+  <div class="screen result-screen">
+    <div class="emoji">${won?'🏆':quit?'🚪':'💔'}</div>
+    <h2>${won?'SELAMAT, KAMU MILIARDER GRAMMAR!':quit?'Kamu Berhenti dengan Aman':'Permainan Berakhir'}</h2>
+    <div class="amount">${amount}</div>
+    <p>${m.resultMsg}</p>
+    <button class="btn-primary" data-action="startMillionaire">🔄 Main Lagi</button>
+    <button class="btn-secondary" data-action="goHome">Kembali ke Home</button>
+  </div>
+  ${renderBottomNav('mill')}
+  `;
+}
+
+/* =========================================================
+   HANDLERS
+   ========================================================= */
+function attachHandlers(){
+  document.querySelectorAll('[data-action]').forEach(el=>{
+    el.onclick = (e)=>{
+      const action = el.getAttribute('data-action');
+      const id = el.getAttribute('data-id');
+      const idx = el.getAttribute('data-idx');
+      handleAction(action, id, idx);
+    };
+  });
+}
+
+function handleAction(action, id, idx){
+  switch(action){
+    case 'goHome':
+      state.screen='home'; render(); break;
+    case 'openTopic':
+      state.currentTopic = parseInt(id);
+      state.screen='topic'; render(); break;
+    case 'startPractice':
+      state.currentTopic = parseInt(id);
+      state.practiceIdx=0; state.practiceScore=0; state.practiceAnswered=false; state.practiceSelected=-1;
+      state.screen='practice'; render(); break;
+    case 'answerPractice':{
+      const t = TOPICS.find(x=>x.id===state.currentTopic);
+      const q = PRACTICE_QUESTIONS[t.id][state.practiceIdx];
+      state.practiceSelected = parseInt(idx);
+      state.practiceAnswered = true;
+      if(state.practiceSelected===q.a){
+        state.practiceScore++;
+        state.xp += 10;
+      }
+      saveState();
+      render();
+      break;
+    }
+    case 'nextPractice':{
+      const t = TOPICS.find(x=>x.id===state.currentTopic);
+      const qs = PRACTICE_QUESTIONS[t.id];
+      if(state.practiceIdx < qs.length-1){
+        state.practiceIdx++;
+        state.practiceAnswered=false;
+        state.practiceSelected=-1;
+        render();
+      } else {
+        if(!state.completedTopics.includes(t.id)){
+          state.completedTopics.push(t.id);
+          state.xp += 20;
+          toast('🎉 Topik selesai! +20 XP bonus');
+        } else {
+          toast(`Latihan selesai: ${state.practiceScore}/${qs.length} benar`);
+        }
+        saveState();
+        state.screen='topic';
+        render();
+      }
+      break;
+    }
+    case 'goMillIntro':
+      state.screen='millintro'; render(); break;
+    case 'startMillionaire':
+      startMillionaireGame(); break;
+    case 'selectMillOpt':{
+      const m = state.mill;
+      if(m.locked) return;
+      m.selected = parseInt(idx);
+      render();
+      break;
+    }
+    case 'lockMillAnswer':{
+      const m = state.mill;
+      const q = m.questions[m.idx];
+      if(m.selected<0) return;
+      m.locked = true;
+      render();
+      if(m.selected===q.a){
+        state.xp += 15;
+        saveState();
+      }
+      break;
+    }
+    case 'millNext':{
+      const m = state.mill;
+      const q = m.questions[m.idx];
+      const correct = m.selected===q.a;
+      if(!correct){
+        // game over, fall back to last safe level
+        let safeIdx = -1;
+        for(const s of SAFE_LEVELS){ if(s < m.idx) safeIdx = s; }
+        m.finalPrize = safeIdx>=0 ? PRIZE_LADDER[safeIdx] : "Rp0";
+        m.outcome='lose';
+        m.resultMsg = `Jawaban yang benar untuk soal terakhir akan ditampilkan di atas. Kamu berhasil sampai soal ke-${m.idx+1} dari 15. Pelajari lagi topiknya dan coba lagi!`;
+        state.screen='millresult';
+        render();
+      } else if(m.idx===14){
+        m.finalPrize = PRIZE_LADDER[14];
+        m.outcome='win';
+        state.xp += 200;
+        saveState();
+        m.resultMsg = "Kamu menjawab semua 15 soal dengan benar! Grammar-mu sudah level juara.";
+        state.screen='millresult';
+        render();
+      } else {
+        m.idx++;
+        m.locked=false;
+        m.selected=-1;
+        m.hiddenOpts=[];
+        m.audienceData=null;
+        m.phoneHint=null;
+        render();
+      }
+      break;
+    }
+    case 'confirmExitMill':{
+      const m = state.mill;
+      let safeIdx = -1;
+      for(const s of SAFE_LEVELS){ if(s <= m.idx-1) safeIdx = s; }
+      m.finalPrize = m.locked && m.selected===m.questions[m.idx].a ? PRIZE_LADDER[m.idx] : (safeIdx>=0?PRIZE_LADDER[safeIdx]:"Rp0");
+      m.outcome='quit';
+      m.resultMsg = "Kamu memilih berhenti sebelum menjawab salah. Keputusan yang aman!";
+      state.screen='millresult';
+      render();
+      break;
+    }
+    case 'useLifeline5050':{
+      const m = state.mill;
+      if(m.used5050) return;
+      const q = m.questions[m.idx];
+      const wrongIdxs = [0,1,2,3].filter(i=>i!==q.a);
+      wrongIdxs.sort(()=>Math.random()-0.5);
+      m.hiddenOpts = wrongIdxs.slice(0,2);
+      m.used5050 = true;
+      render();
+      break;
+    }
+    case 'useLifelineAudience':{
+      const m = state.mill;
+      if(m.usedAudience) return;
+      const q = m.questions[m.idx];
+      let pcts = [0,0,0,0];
+      let remaining = 100;
+      const correctPct = 40 + Math.floor(Math.random()*35); // 40-74% condong benar
+      pcts[q.a] = correctPct;
+      remaining -= correctPct;
+      const others = [0,1,2,3].filter(i=>i!==q.a);
+      others.forEach((idx,i)=>{
+        if(i===others.length-1){ pcts[idx]=remaining; }
+        else {
+          const val = Math.floor(Math.random()*remaining*0.6);
+          pcts[idx]=val;
+          remaining-=val;
+        }
+      });
+      m.audienceData = pcts;
+      m.usedAudience = true;
+      render();
+      break;
+    }
+    case 'useLifelinePhone':{
+      const m = state.mill;
+      if(m.usedPhone) return;
+      const q = m.questions[m.idx];
+      const correctOpt = q.opts[q.a];
+      const hints = [
+        `"Menurutku coba perhatikan subjeknya dulu — itu biasanya kunci jawabannya."`,
+        `"Aku yakin jawabannya bukan yang paling aneh terlihat. Coba eliminasi dulu."`,
+        `"Hmm, kalau dari rumus yang biasa dipelajari, sepertinya jawabannya mengarah ke '${correctOpt}'."`,
+        `"Aku kurang yakin 100%, tapi feeling-ku sih jawabannya '${correctOpt}'."`
+      ];
+      m.phoneHint = hints[Math.floor(Math.random()*hints.length)];
+      m.usedPhone = true;
+      render();
+      break;
+    }
+  }
+}
+
+loadState();
+render();
+
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  });
+}
+
+</script>
+</body>
+</html>
